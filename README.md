@@ -1,73 +1,54 @@
-# React + TypeScript + Vite
+# Particle - Gesture Controlled 3D Particle System
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+基于计算机视觉的实时交互式 3D 粒子系统。通过摄像头捕捉手势，实时控制 10 万颗粒子的流动与形态变换。
 
-Currently, two official plugins are available:
+## ✨ 核心特性
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+*   **实时手势交互**：集成 MediaPipe Hands，通过双手距离精准控制粒子扩散与聚合。
+*   **高性能渲染**：基于 Three.js ShaderMaterial 实现 GPU 加速渲染，流畅驱动 100,000+ 粒子。
+*   **动态形态变换**：支持爱心、花朵、土星、佛像、烟花等多种 3D 模型的平滑插值变换 (Morphing)。
+*   **现代 UI 设计**：内置悬浮控制面板，支持全屏切换、颜色自定义及模型选择。
 
-## React Compiler
+## 🛠 技术栈
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+*   **Core**: React 18, TypeScript, Vite
+*   **3D Engine**: Three.js, @react-three/fiber, @react-three/drei
+*   **Computer Vision**: MediaPipe Hands, TensorFlow.js
+*   **State Management**: Zustand
 
-## Expanding the ESLint configuration
+## 🚀 快速开始
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+```bash
+# 安装依赖
+npm install
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+# 启动开发服务器
+npm run dev
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+# 构建生产版本
+npm run build
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 🎮 操作指南
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+1.  **启动摄像头**：允许浏览器访问摄像头权限。
+2.  **手势控制**：
+    *   举起**双手**进入画面。
+    *   **张开/合拢双手**：控制粒子群的扩散范围（双手距离越远，粒子越发散）。
+3.  **UI 控制**：
+    *   **Shape**：点击切换不同的 3D 模型形态。
+    *   **Color**：实时调整粒子颜色。
+    *   **Fullscreen**：沉浸式全屏体验。
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## 📂 目录结构
+
+```
+src/
+├── components/
+│   ├── canvas/    # 3D 场景、粒子系统、Shader 实现
+│   ├── ui/        # 2D 控制面板组件
+│   └── vision/    # MediaPipe 视觉识别逻辑
+├── shaders/       # GLSL 顶点与片段着色器
+├── store/         # Zustand 全局状态管理
+└── App.tsx        # 应用入口
 ```
